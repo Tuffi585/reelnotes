@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1824">
+  <title>Reel Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#films">Reel Notes</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#films" data-view="films">Films</a>
+        <a href="#diary" data-view="diary">Diary</a>
+        <a href="#watchlist" data-view="watchlist">Watchlist</a>
+      </nav>
+      <button type="button" class="btn btn-outline" id="open-add">Add a film</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    
+    <section id="view-films" class="view" aria-labelledby="films-heading">
+      <div class="view-head">
+        <h1 id="films-heading">Films</h1>
+        <p class="view-note" id="films-count"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="field grow">
+          <label for="search">Search</label>
+          <input type="search" id="search" placeholder="Title or director" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="genre">Genre</label>
+          <select id="genre"></select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="title">Title</option>
+            <option value="newest">Newest release</option>
+            <option value="oldest">Oldest release</option>
+            <option value="rated">Your rating</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="films-grid"></div>
+
+      <div class="empty" id="films-empty" hidden>
+        <p class="empty-title">No films match that search.</p>
+        <p>Try a different title or director, or add the film yourself.</p>
+        <button type="button" class="btn btn-primary" data-open-add>Add a film</button>
+      </div>
+    </section>
+
+    
+    <section id="view-diary" class="view" aria-labelledby="diary-heading" hidden>
+      <div class="view-head">
+        <h1 id="diary-heading">Diary</h1>
+        <p class="view-note" id="diary-summary"></p>
+      </div>
+
+      <div class="diary-list" id="diary-list"></div>
+
+      <div class="empty" id="diary-empty" hidden>
+        <p class="empty-title">Your diary is empty.</p>
+        <p>Open any film, pick a date and a rating, and save it. It will show up here.</p>
+        <a class="btn btn-primary" href="#films">Browse films</a>
+      </div>
+    </section>
+
+    
+    <section id="view-watchlist" class="view" aria-labelledby="watchlist-heading" hidden>
+      <div class="view-head">
+        <h1 id="watchlist-heading">Watchlist</h1>
+        <p class="view-note" id="watchlist-count"></p>
+      </div>
+
+      <div class="grid" id="watchlist-grid"></div>
+
+      <div class="empty" id="watchlist-empty" hidden>
+        <p class="empty-title">Nothing on your watchlist.</p>
+        <p>Open a film and choose "Add to watchlist" to keep track of what you want to see next.</p>
+        <a class="btn btn-primary" href="#films">Browse films</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Your diary and watchlist are saved in this browser only.</p>
+  </footer>
+
+  
+  <dialog id="film-dialog" aria-label="Film details"></dialog>
+
+  
+  <dialog id="add-dialog" aria-labelledby="add-heading">
+    <form id="add-form" class="add-form" novalidate>
+      <h2 id="add-heading">Add a film</h2>
+      <p class="muted">Can't find what you watched? Add it and it will appear in your film list.</p>
+
+      <div class="field">
+        <label for="add-title">Title</label>
+        <input type="text" id="add-title" name="title" required maxlength="80">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="add-year">Year</label>
+          <input type="number" id="add-year" name="year" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="add-runtime">Runtime in minutes</label>
+          <input type="number" id="add-runtime" name="runtime" min="1" max="900" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="add-director">Director</label>
+          <input type="text" id="add-director" name="director" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="add-genre">Genre</label>
+          <select id="add-genre" name="genre"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="add-synopsis">Short description</label>
+        <textarea id="add-synopsis" name="synopsis" rows="3" maxlength="300"></textarea>
+      </div>
+
+      <p class="form-error" id="add-error" role="alert"></p>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Add film</button>
+        <button type="button" class="btn btn-quiet" id="add-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
